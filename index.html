@@ -4,609 +4,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE LAST CLUE | Detective Adventures</title>
+<title>The Last Clue - Detective Adventures</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
-
-:root {
-  --gold:#e9bd68;
-  --bg:#090e19;
-  --panel:#17243a;
-  --text:#f4eee4;
-  --muted:#aab4c5;
-}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:'DM Sans',sans-serif;
-}
-button{font:inherit;cursor:pointer}
-h1,h2,h3,.serif{font-family:'Cinzel',serif}
-header{
- height:68px;padding:0 6%;display:flex;align-items:center;
- justify-content:space-between;background:#101a2b;
- border-bottom:1px solid #344057;position:sticky;top:0;z-index:10;
-}
-.logo{font-family:Cinzel;font-size:21px;letter-spacing:3px;color:var(--gold)}
-nav{display:flex;gap:18px;align-items:center}
-nav span{font-size:13px;color:var(--muted)}
-#app{max-width:1250px;margin:auto;padding:35px 25px 70px}
-.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
-h1{font-size:clamp(30px,5vw,55px);margin:14px 0}
-h2{font-size:27px}
-p{line-height:1.7;color:var(--muted)}
-button.primary{
- background:linear-gradient(120deg,#f5d58d,#d99e43);
- color:#1b1a19;border:0;border-radius:8px;
- padding:15px 28px;font-weight:800;letter-spacing:1px;
- transition:.2s;
-}
-button.primary:hover{transform:translateY(-3px);filter:brightness(1.1)}
-button.secondary{
- background:#24334c;color:white;border:1px solid #596984;
- border-radius:8px;padding:12px 19px;
-}
-button:disabled{opacity:.35;cursor:not-allowed}
-.panel{
- background:linear-gradient(145deg,#1a2941,#111b2e);
- border:1px solid #40516c;border-radius:15px;padding:23px;
-}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.case{
- overflow:hidden;border:1px solid #465571;border-radius:15px;
- background:#17243a;transition:.25s;
-}
-.case:hover{transform:translateY(-5px);border-color:var(--gold)}
-.case-art{
- height:220px;display:flex;align-items:center;justify-content:center;
- font-size:85px;position:relative;overflow:hidden;
-}
-.case-art:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(transparent,rgba(7,12,23,.65));
-}
-.case-art span{z-index:1;filter:drop-shadow(0 8px 12px #000)}
-.case-body{padding:20px}
-.case-body h2{font-size:20px;margin:10px 0}
-.tag{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:bold}
-.case-body button{margin-top:12px;width:100%}
-.diamond{background:radial-gradient(circle at 50% 40%,#6689a4,#16263b 70%)}
-.murder{background:radial-gradient(circle at 50% 40%,#793c39,#21111a 75%)}
-.missing{background:radial-gradient(circle at 50% 40%,#657b68,#182a29 75%)}
-
-.scene{
- min-height:420px;border:1px solid #586276;border-radius:16px;
- overflow:hidden;position:relative;
- background:linear-gradient(130deg,#211a1a,#48332b 45%,#111d2d);
- display:flex;align-items:flex-end;
-}
-.scene::before{
- content:"";position:absolute;inset:0;
- background:
- radial-gradient(ellipse at 50% 15%,rgba(243,190,102,.25),transparent 35%),
- linear-gradient(90deg,rgba(0,0,0,.5),transparent 40%,rgba(0,0,0,.3));
-}
-.scene-content{position:relative;z-index:1;padding:30px;width:100%}
-.scene h2{font-size:30px;text-shadow:0 3px 8px black}
-.scene p{color:#eee;max-width:650px}
-.scene-objects{
- display:flex;gap:14px;flex-wrap:wrap;margin-top:20px;
-}
-.hotspot{
- min-width:105px;padding:13px 15px;
- border:1px solid #e8bd68;border-radius:10px;
- background:#141b2cdd;color:white;text-align:center;
- box-shadow:0 0 18px #e9bd6830;
-}
-.hotspot:hover{background:#493c2b}
-.hotspot span{display:block;font-size:27px;margin-bottom:5px}
-.hotspot small{font-size:11px}
-.toolbar{
- display:flex;gap:10px;flex-wrap:wrap;margin:20px 0;
-}
-.progress{
- height:7px;background:#29364c;border-radius:10px;overflow:hidden;
- margin:12px 0;
-}
-.progress div{height:100%;background:var(--gold);transition:.3s}
-.section{margin-top:32px}
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.person{
- border:1px solid #465571;border-radius:13px;
- background:#1a2941;overflow:hidden;
-}
-.portrait{
- height:185px;display:flex;align-items:center;justify-content:center;
- position:relative;overflow:hidden;
- background:radial-gradient(circle at 50% 35%,#647b92,#28364a);
-}
-.portrait .face{font-size:95px;filter:drop-shadow(0 8px 8px #000)}
-.person:nth-child(2) .portrait{background:radial-gradient(circle,#805e7f,#30213d)}
-.person:nth-child(3) .portrait{background:radial-gradient(circle,#9b7651,#34271e)}
-.person-info{padding:16px}
-.person-info h3{margin:8px 0}
-.person-info p{font-size:13px;min-height:45px}
-.clue{
- padding:15px;background:#202f46;border:1px solid #52617a;
- border-radius:10px;display:flex;gap:14px;align-items:center;
- margin:10px 0;
-}
-.clue-icon{font-size:30px}
-.clue strong{display:block}
-.clue small{color:var(--muted)}
-.modal{
- position:fixed;inset:0;background:#000c;z-index:30;
- display:flex;align-items:center;justify-content:center;padding:20px;
-}
-.modal-box{
- width:min(560px,100%);background:#17243a;border:1px solid #b08a50;
- border-radius:15px;padding:27px;box-shadow:0 20px 80px #000;
-}
-.modal-box h2{margin-top:5px}
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-select{
- width:100%;padding:13px;background:#0e192b;color:white;
- border:1px solid #596984;border-radius:8px;margin:10px 0;
-}
-.timeline-item{
- padding:14px;margin:9px 0;border-radius:9px;
- background:#24334c;border:1px solid #52617a;
- cursor:pointer;
-}
-.timeline-item:hover{border-color:var(--gold)}
-.notice{color:var(--gold);font-size:13px;margin-top:10px}
-.hidden{display:none!important}
-footer{text-align:center;color:#738198;font-size:12px;padding:35px}
-@media(max-width:750px){
- .grid,.people{grid-template-columns:1fr}
- .scene{min-height:380px}
- header{padding:0 15px}
- nav span{display:none}
- #app{padding:25px 15px}
- .case-art{height:190px}
-}
+body{margin:0;background:#100d0b;color:#f8e8c5;font-family:Georgia,serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;border-bottom:1px solid #80613b}
+h1,h2{color:#e9bd72}
+button{background:#a87537;color:white;border:0;padding:13px 22px;border-radius:8px;cursor:pointer;font-size:16px;margin:6px}
+button:hover{background:#d39a51}
+.secondary{background:#38302a}
+main{max-width:1050px;margin:35px auto;padding:20px}
+.screen{display:none}
+.screen.active{display:block}
+.hero{min-height:420px;border-radius:16px;background:linear-gradient(#0005,#000b),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.hero h1{font-size:52px}
+.case-grid,.suspects,.clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#211a15;border:1px solid #725333;border-radius:12px;padding:18px}
+.scene{width:100%;height:340px;object-fit:cover;border-radius:12px}
+.clue{padding:16px;background:#2a2119;border:1px solid #8c693e;border-radius:9px}
+.clue.found{border-color:#76b77b}
+.progress{color:#e8bc73;margin:12px 0}
+.dialogue{background:#2b2119;padding:20px;border-left:4px solid #c4934d;margin:18px 0;border-radius:6px}
+input{padding:12px;background:#211a15;color:white;border:1px solid #80613b;border-radius:8px}
+footer{text-align:center;color:#a99a82;padding:25px}
+@media(max-width:600px){.hero h1{font-size:36px}.scene{height:230px}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">THE LAST CLUE</div>
- <nav>
-  <span>THREE MYSTERIES</span>
-  <span>•</span>
-  <span>YOUR INVESTIGATION BEGINS</span>
- </nav>
+<strong>🔎 THE LAST CLUE</strong>
+<span>DETECTIVE ADVENTURES</span>
 </header>
+<main>
 
-<main id="app"></main>
-<div id="modal"></div>
-<footer>THE LAST CLUE · EVERY DETAIL MATTERS</footer>
+<section id="home" class="screen active">
+<div class="hero">
+<h1>THE LAST CLUE</h1>
+<p>Every mystery has an answer. Every detail matters.</p>
+<button onclick="show('cases')">START INVESTIGATION</button>
+</div>
+</section>
+
+<section id="cases" class="screen">
+<h1>Choose Your Case</h1>
+<div class="case-grid">
+<div class="card"><h2>💎 The Diamond Theft</h2><p>A priceless diamond has vanished from a mansion. Find the thief.</p><button onclick="startCase(0)">Investigate</button></div>
+<div class="card"><h2>🩸 Murder at Blackwood Manor</h2><p>A wealthy man is found dead. Discover who is responsible.</p><button onclick="startCase(1)">Investigate</button></div>
+<div class="card"><h2>🔍 The Missing Person</h2><pA person has disappeared without a trace. Follow the clues.</p><button onclick="startCase(2)">Investigate</button></div>
+</div>
+</section>
+
+<section id="intro" class="screen">
+<h1 id="caseTitle"></h1>
+<div class="dialogue" id="story"></div>
+<button onclick="show('investigate')">ENTER CRIME SCENE →</button>
+</section>
+
+<section id="investigate" class="screen">
+<h1>Crime Scene Investigation</h1>
+<p>Look carefully. Select each object to examine it.</p>
+<img class="scene" id="sceneImage" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85" alt="Mysterious investigation scene">
+<div class="progress" id="clueProgress">Evidence collected: 0/3</div>
+<div class="clues" id="clueList"></div>
+<button onclick="show('suspects')">QUESTION THE SUSPECTS →</button>
+</section>
+
+<section id="suspects" class="screen">
+<h1>Question the Suspects</h1>
+<p>Choose a suspect and examine their story.</p>
+<div class="suspects" id="suspectList"></div>
+<div class="dialogue" id="interview">Select a suspect to begin questioning.</div>
+<button onclick="show('evidence')">VIEW EVIDENCE BOARD →</button>
+</section>
+
+<section id="evidence" class="screen">
+<h1>Your Evidence Board</h1>
+<p>Review everything you discovered before making a decision.</p>
+<div class="clues" id="evidenceList"></div>
+<button onclick="show('accuse')">MAKE YOUR ACCUSATION →</button>
+</section>
+
+<section id="accuse" class="screen">
+<h1>Who Is Responsible?</h1>
+<p>Think carefully. Choose the person you believe is responsible.</p>
+<div id="accusationList"></div>
+<div id="result"></div>
+</section>
+
+</main>
+<footer>THE LAST CLUE · Trust the evidence, not appearances.</footer>
 
 <script>
-const cases = [
+const cases=[
 {
- id:"diamond",
- name:"The Stolen Diamond",
- subtitle:"A priceless jewel has vanished from a locked museum.",
- location:"THE ROYAL MUSEUM",
- emoji:"💎",
- art:"diamond",
- description:"The famous Star of the East diamond disappeared during a private museum exhibition. The display case was locked, the cameras stopped working, and three people had access.",
- scene:"Museum Exhibition Hall",
- background:"🏛️",
- suspects:[
-  {name:"Evelyn Moore",role:"Museum Curator",face:"👩🏻‍🦰",story:"I was checking the guest list. I never went near the display case.",secret:"She had a spare key and knew the security schedule."},
-  {name:"Victor Hale",role:"Security Officer",face:"🕵🏻‍♂️",story:"The cameras stopped for a few minutes. I was checking the control room.",secret:"He deliberately disabled one camera."},
-  {name:"Oliver Grant",role:"Collector",face:"👨🏻‍🦳",story:"I came only to admire the diamond. I didn't touch anything.",secret:"He had been trying to buy the diamond for years."}
- ],
- clues:[
-  {name:"Broken Glass",icon:"🔍",description:"Tiny glass fragments are found beneath the display. One fragment has a fingerprint.",detail:"The fingerprint belongs to someone with access to the exhibition."},
-  {name:"Security Log",icon:"📹",description:"The camera system was manually disabled, not accidentally damaged.",detail:"The security room was accessed using an officer's code."},
-  {name:"Golden Key",icon:"🗝️",description:"A duplicate key is discovered behind a painting.",detail:"The key was made recently and has traces of museum dust."},
-  {name:"Silk Thread",icon:"🧵",description:"A piece of blue silk is caught on the display case.",detail:"The thread matches the lining of a suspect's jacket."}
- ],
- culprit:1,
- solution:"Victor Hale disabled the cameras, used the duplicate key and stole the diamond. The silk thread was left behind during the theft.",
- timeline:["The duplicate key was hidden behind the painting.","The security camera was disabled.","The display case was opened and the diamond was stolen."]
+title:"The Diamond Theft",
+story:"A priceless diamond has disappeared during a private party at the Sterling Mansion. Three guests were near the display. Your task is to discover who took it.",
+clues:["A broken display lock","A muddy shoeprint","A torn piece of blue fabric"],
+suspects:["The Butler","The Heiress","The Guest"],
+details:["I was arranging the dining room. I never entered the gallery.","I was admiring the diamond earlier, but I left before it vanished.","I came in through the garden. I didn't touch the display."],
+answer:1
 },
 {
- id:"murder",
- name:"Murder at Blackwood Manor",
- subtitle:"A wealthy businessman is found dead in his locked study.",
- location:"BLACKWOOD MANOR",
- emoji:"🕯️",
- art:"murder",
- description:"Lord Arthur Blackwood was discovered dead in his study during a stormy night. The door was locked from inside. Three guests claim they never entered the room.",
- scene:"The Locked Study",
- background:"🏚️",
- suspects:[
-  {name:"Margaret Blackwood",role:"The Wife",face:"👩🏻",story:"I was in my bedroom. I heard nothing unusual.",secret:"She had argued with Arthur over his inheritance."},
-  {name:"Thomas Reed",role:"The Butler",face:"🧔🏻",story:"I served dinner and went to the kitchen.",secret:"He had access to every room in the manor."},
-  {name:"Daniel Cross",role:"Business Partner",face:"🕵🏼",story:"I left before dinner. I had no reason to hurt Arthur.",secret:"Arthur was about to expose his financial fraud."}
- ],
- clues:[
-  {name:"Broken Watch",icon:"⌚",description:"A broken watch is found beneath the desk, stopped at 9:15.",detail:"The watch was damaged before the body was discovered."},
-  {name:"Wine Glass",icon:"🍷",description:"A second wine glass contains traces of a strange substance.",detail:"The victim's glass was prepared separately."},
-  {name:"Wet Footprints",icon:"👣",description:"Footprints lead from the study to a side entrance.",detail:"The footprints belong to someone wearing size 10 shoes."},
-  {name:"Torn Letter",icon:"✉️",description:"A torn letter mentions a secret financial agreement.",detail:"The handwriting matches Daniel's business records."}
- ],
- culprit:2,
- solution:"Daniel Cross poisoned Arthur to prevent him from exposing the financial fraud. He used the side entrance to escape and staged the locked-room mystery.",
- timeline:["Daniel prepared the poisoned wine.","Arthur drank from the glass and collapsed.","Daniel escaped through the side entrance."]
+title:"Murder at Blackwood Manor",
+story:"Mr. Blackwood has been found dead in his study. A shattered glass, a mysterious letter and a missing key may reveal the truth. Everyone in the manor has something to hide.",
+clues:["A shattered glass near the desk","A sealed letter addressed to the victim","A missing study key"],
+suspects:["The Butler","Lady Evelyn","The Nephew"],
+details:["I heard an argument, but I was downstairs preparing dinner.","Mr. Blackwood and I argued about his will. I left the study afterward.","I wanted to borrow money. I was nowhere near the study."],
+answer:1
 },
 {
- id:"missing",
- name:"The Vanishing at Pinewood",
- subtitle:"A young explorer disappears without leaving a trace.",
- location:"PINEWOOD FOREST",
- emoji:"🌲",
- art:"missing",
- description:"Twenty-year-old explorer Lily Evans vanished during a research trip. Her tent is still there, but her backpack and journal are missing. Someone knows what happened.",
- scene:"The Forest Campsite",
- background:"🌲",
- suspects:[
-  {name:"Noah Bennett",role:"Research Partner",face:"👨🏻‍🦱",story:"We separated to collect samples. I thought she went back to camp.",secret:"He knew about a hidden path behind the campsite."},
-  {name:"Sarah Collins",role:"Forest Guide",face:"👩🏽",story:"I warned them not to explore the northern trail.",secret:"She saw someone carrying a backpack near the river."},
-  {name:"Ethan Brooks",role:"Local Photographer",face:"🧔🏼",story:"I was taking pictures near the waterfall.",secret:"His camera captured someone entering an abandoned cabin."}
- ],
- clues:[
-  {name:"Torn Map",icon:"🗺️",description:"A torn map is found near the campsite. A northern trail is circled.",detail:"The marked trail leads towards an abandoned cabin."},
-  {name:"Broken Camera",icon:"📷",description:"A camera is found with one photograph still saved.",detail:"The photo shows a figure carrying a backpack."},
-  {name:"Footprints",icon:"👣",description:"Two different sets of footprints lead towards the river.",detail:"One set appears to return towards the campsite."},
-  {name:"Journal Page",icon:"📖",description:"A hidden journal page mentions a secret meeting.",detail:"The page says Lily planned to meet someone at the cabin."}
- ],
- culprit:0,
- solution:"Noah secretly arranged to meet Lily at the abandoned cabin. They had discovered something valuable during their research, and he hid the truth about their meeting. Lily is found alive in a nearby shelter.",
- timeline:["Lily marked the northern trail on her map.","Noah met Lily near the abandoned cabin.","The camera captured someone carrying her backpack."]
+title:"The Missing Person",
+story:"A young explorer has vanished from a country house. The room is undisturbed, but strange footprints and a hidden note suggest the disappearance was planned.",
+clues:["Footprints near the garden gate","A hidden handwritten note","A train ticket"],
+suspects:["The Friend","The Caretaker","The Brother"],
+details:["We planned to meet, but they never arrived.","I locked the house at night. I noticed the gate was open.","We argued, but I don't know where they went."],
+answer:0
 }
 ];
-
-let current=null;
-let collected=[];
-let interviewed=[];
-let matched=[];
-let timelineOrder=[];
-let activeSuspect=null;
-let currentStage="home";
-
-function renderHome(){
- currentStage="home";
- document.getElementById("app").innerHTML=`
- <div class="eyebrow">WELCOME, DETECTIVE</div>
- <h1>Every mystery has<br>a hidden truth.</h1>
- <p style="max-width:650px">Three cases. Multiple suspects. Hidden evidence. One truth waiting to be discovered. Choose your investigation and uncover what really happened.</p>
- <div class="toolbar">
-  <span class="tag">01 · INVESTIGATE</span>
-  <span class="tag">02 · COLLECT EVIDENCE</span>
-  <span class="tag">03 · SOLVE THE MYSTERY</span>
- </div>
- <div class="grid section">
- ${cases.map(c=>`
- <div class="case">
-  <div class="case-art ${c.art}"><span>${c.emoji}</span></div>
-  <div class="case-body">
-   <div class="tag">CASE FILE 0${cases.indexOf(c)+1}</div>
-   <h2>${c.name}</h2>
-   <p>${c.subtitle}</p>
-   <button class="primary" onclick="startCase('${c.id}')">OPEN CASE →</button>
-  </div>
- </div>`).join("")}
- </div>
- `;
+let current=0,found=[],selected=-1;
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
 }
-
-function startCase(id){
- current=cases.find(c=>c.id===id);
- collected=[];
- interviewed=[];
- matched=[];
- timelineOrder=[];
- renderScene();
+function startCase(n){
+current=n;found=[];selected=-1;
+let c=cases[n];
+document.getElementById('caseTitle').textContent=c.title;
+document.getElementById('story').textContent=c.story;
+document.getElementById('clueProgress').textContent='Evidence collected: 0/3';
+document.getElementById('clueList').innerHTML=c.clues.map((x,i)=>`<button class="clue" id="clue${i}" onclick="collect(${i})">🔎 Examine ${x}</button>`).join('');
+document.getElementById('suspectList').innerHTML=c.suspects.map((x,i)=>`<div class="card"><h2>🕵️ ${x}</h2><button onclick="interview(${i})">Question</button></div>`).join('');
+document.getElementById('interview').textContent='Select a suspect to begin questioning.';
+document.getElementById('evidenceList').innerHTML='';
+document.getElementById('result').innerHTML='';
+document.getElementById('accusationList').innerHTML=c.suspects.map((x,i)=>`<button onclick="accuse(${i})">${x}</button>`).join('');
+show('intro');
 }
-
-function renderScene(){
- currentStage="scene";
- let progress=collected.length;
- document.getElementById("app").innerHTML=`
- <div class="eyebrow">CASE FILE · ${current.location}</div>
- <h1>${current.name}</h1>
- <p>${current.description}</p>
- <div class="scene">
-  <div class="scene-content">
-   <div class="tag">CRIME SCENE · ${current.location}</div>
-   <h2>${current.scene}</h2>
-   <p>Look carefully. Click every object to examine it. Some details may change everything.</p>
-   <div class="scene-objects">
-    ${current.clues.map((clue,i)=>`
-    <button class="hotspot" onclick="inspectClue(${i})" ${collected.includes(i)?"disabled":""}>
-     <span>${collected.includes(i)?"✅":clue.icon}</span>
-     <small>${collected.includes(i)?"EXAMINED":"INVESTIGATE"}</small>
-    </button>`).join("")}
-   </div>
-  </div>
- </div>
- <div class="panel section">
-  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-   <strong>Investigation progress</strong>
-   <span class="tag">${progress}/${current.clues.length} CLUES FOUND</span>
-  </div>
-  <div class="progress"><div style="width:${progress/current.clues.length*100}%"></div></div>
-  <div class="toolbar">
-   <button class="secondary" onclick="renderScene()">Crime Scene</button>
-   <button class="secondary" onclick="renderPeople()">Suspects (${interviewed.length}/3)</button>
-   <button class="secondary" onclick="renderEvidence()">Evidence Bag (${collected.length})</button>
-   <button class="secondary" onclick="renderTimeline()">Reconstruct Events</button>
-  </div>
- </div>
- <div class="section">
-  <h2>What happened here?</h2>
-  <p>${collected.length===0?"Start by examining the objects glowing in the crime scene.":collected.length===current.clues.length?"You have discovered all the physical clues. Now investigate the suspects.":"Keep investigating. There are still secrets hidden in this room."}</p>
- </div>
- <button class="secondary" onclick="renderHome()">← Exit case</button>
- `;
+function collect(i){
+if(found.includes(i))return;
+found.push(i);
+document.getElementById('clue'+i).classList.add('found');
+document.getElementById('clue'+i).textContent='✓ '+cases[current].clues[i]+' — Collected';
+document.getElementById('clueProgress').textContent=`Evidence collected: ${found.length}/3`;
 }
-
-function showModal(html){
- document.getElementById("modal").innerHTML=`
- <div class="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-box">${html}</div>
- </div>`;
-}
-function closeModal(){document.getElementById("modal").innerHTML=""}
-
-function inspectClue(i){
- let clue=current.clues[i];
- if(collected.includes(i))return;
- showModal(`
-  <div class="eyebrow">NEW DISCOVERY</div>
-  <div style="font-size:60px;margin:15px 0">${clue.icon}</div>
-  <h2>${clue.name}</h2>
-  <p>${clue.description}</p>
-  <div class="panel"><strong>Investigation note</strong><p>${clue.detail}</p></div>
-  <div class="modal-actions">
-   <button class="primary" onclick="collectClue(${i})">COLLECT EVIDENCE</button>
-  </div>
- `);
-}
-
-function collectClue(i){
- if(!collected.includes(i))collected.push(i);
- closeModal();
- renderScene();
-}
-
-function renderPeople(){
- currentStage="people";
- document.getElementById("app").innerHTML=`
- <div class="eyebrow">PEOPLE OF INTEREST</div>
- <h1>Meet the suspects.</h1>
- <p>Everyone has a story. Talk to them, examine their statements and find the person who is hiding something.</p>
- <div class="people section">
- ${current.suspects.map((s,i)=>`
- <div class="person">
-  <div class="portrait"><div class="face">${s.face}</div></div>
-  <div class="person-info">
-   <div class="tag">SUSPECT 0${i+1}</div>
-   <h3>${s.name}</h3>
-   <div class="tag">${s.role}</div>
-   <p>${interviewed.includes(i)?"Interview completed. Check their statements against your evidence.":"You haven't questioned this person yet."}</p>
-   <button class="primary" style="width:100%" onclick="interview(${i})">${interviewed.includes(i)?"REVISIT INTERVIEW":"QUESTION SUSPECT →"}</button>
-  </div>
- </div>`).join("")}
- </div>
- <div class="toolbar">
-  <button class="secondary" onclick="renderScene()">← Crime Scene</button>
-  <button class="secondary" onclick="renderEvidence()">Evidence Bag</button>
- </div>
- `;
-}
-
 function interview(i){
- activeSuspect=i;
- const s=current.suspects[i];
- showModal(`
-  <div class="eyebrow">INTERROGATION ROOM</div>
-  <div style="font-size:60px;margin:12px 0">${s.face}</div>
-  <h2>${s.name}</h2>
-  <div class="tag">${s.role}</div>
-  <div class="panel" style="margin-top:18px">
-   <p style="color:white">"${s.story}"</p>
-  </div>
-  <p>What would you like to do?</p>
-  <div class="modal-actions">
-   <button class="secondary" onclick="askQuestion(${i})">Ask about their alibi</button>
-   <button class="secondary" onclick="challengeSuspect(${i})">Challenge their statement</button>
-   <button class="secondary" onclick="closeModal()">Leave</button>
-  </div>
- `);
+selected=i;
+document.getElementById('interview').innerHTML='<strong>'+cases[current].suspects[i]+'</strong><p>'+cases[current].details[i]+'</p><p>Does their explanation seem believable? Compare it with your evidence.</p>';
 }
-
-function askQuestion(i){
- let s=current.suspects[i];
- showModal(`
-  <div class="eyebrow">FOLLOW-UP QUESTION</div>
-  <h2>${s.name}</h2>
-  <p>"Can you explain exactly what you were doing when the incident happened?"</p>
-  <div class="panel"><p style="color:white">${s.story}</p></div>
-  <p>${interviewed.includes(i)?"Their answer hasn't changed.":"You notice a hesitation, but you need evidence to prove anything."}</p>
-  <button class="primary" onclick="finishInterview(${i})">RECORD STATEMENT</button>
- `);
-}
-
-function challengeSuspect(i){
- if(collected.length===0){
-  showModal(`<h2>No evidence yet!</h2><p>You need to investigate the scene before challenging anyone.</p><button class="primary" onclick="closeModal()">UNDERSTOOD</button>`);
-  return;
- }
- let s=current.suspects[i];
- let hasProof=collected.length>=2;
- showModal(`
-  <div class="eyebrow">CONFRONTATION</div>
-  <h2>Challenge ${s.name}</h2>
-  <p>You place your evidence on the table.</p>
-  <div class="panel">
-   <p>${hasProof?"The suspect looks uncomfortable as you mention the physical evidence.":"The suspect refuses to change their statement."}</p>
-   <p>${hasProof?"Their explanation raises another question...":"You should collect more clues before confronting them."}</p>
-  </div>
-  <button class="primary" onclick="finishInterview(${i})">CONTINUE</button>
- `);
-}
-
-function finishInterview(i){
- if(!interviewed.includes(i))interviewed.push(i);
- closeModal();
- renderPeople();
-}
-
-function renderEvidence(){
- currentStage="evidence";
- document.getElementById("app").innerHTML=`
- <div class="eyebrow">YOUR INVESTIGATION FILE</div>
- <h1>The evidence board.</h1>
- <p>Every clue could be important. Read the details and decide which suspect each piece of evidence points towards.</p>
- <div class="panel section">
-  <h2>Collected evidence (${collected.length}/${current.clues.length})</h2>
-  ${collected.length===0?"<p>Your evidence bag is empty. Return to the crime scene to search.</>":""}
-  ${collected.map(i=>`
-   <div class="clue">
-    <div class="clue-icon">${current.clues[i].icon}</div>
-    <div><strong>${current.clues[i].name}</strong><small>${current.clues[i].description}</small></div>
-   </div>`).join("")}
- </div>
- <div class="section">
-  <h2>Connect the clues</h2>
-  <p>Choose the suspect you think each clue points towards. Your deductions will help build the final case.</p>
-  ${collected.map(i=>`
-   <div class="panel" style="margin:12px 0">
-    <strong>${current.clues[i].icon} ${current.clues[i].name}</strong>
-    <select id="match-${i}">
-     <option value="">Select a suspect...</option>
-     ${current.suspects.map((s,j)=>`<option value="${j}">${s.name}</option>`).join("")}
-    </select>
-    <button class="secondary" onclick="saveMatch(${i})">Save deduction</button>
-    ${matched.includes(i)?'<span class="notice"> ✓ Deduction saved</span>':""}
-   </div>`).join("")}
- </div>
- <div class="toolbar">
-  <button class="secondary" onclick="renderScene()">← Crime Scene</button>
-  <button class="secondary" onclick="renderPeople()">Suspect Interviews</button>
-  <button class="secondary" onclick="renderTimeline()">Reconstruct Events</button>
- </div>
- `;
-}
-
-function saveMatch(i){
- let val=document.getElementById("match-"+i).value;
- if(val===""){alert("Choose a suspect first.");return}
- if(!matched.includes(i))matched.push(i);
- alert("Deduction saved! Keep comparing your evidence.");
- renderEvidence();
-}
-
-function renderTimeline(){
- currentStage="timeline";
- document.getElementById("app").innerHTML=`
- <div class="eyebrow">RECONSTRUCT THE EVENTS</div>
- <h1>What happened first?</h1>
- <p>A detective doesn't just collect clues. They reconstruct the events. Put these events in the order you believe they happened.</p>
- <div class="panel section">
-  <h2>Timeline puzzle</h2>
-  <p>Choose the correct event for each position.</p>
-  ${[0,1,2].map(n=>`
-   <label class="tag">EVENT ${n+1}</label>
-   <select id="time-${n}">
-    <option value="">Choose an event...</option>
-    ${current.timeline.map((t,i)=>`<option value="${i}">${t}</option>`).join("")}
-   </select>
-  `).join("")}
-  <button class="primary" onclick="checkTimeline()">CHECK MY TIMELINE</button>
-  <div id="timeline-result"></div>
- </div>
- <div class="toolbar">
-  <button class="secondary" onclick="renderScene()">Crime Scene</button>
-  <button class="secondary" onclick="renderEvidence()">Evidence Board</button>
-  <button class="secondary" onclick="renderPeople()">Suspects</button>
- </div>
- `;
-}
-
-function checkTimeline(){
- let values=[0,1,2].map(n=>document.getElementById("time-"+n).value);
- if(values.some(v=>v==="")||new Set(values).size!==3){
-  document.getElementById("timeline-result").innerHTML='<p class="notice">Choose all three events in a different order.</p>';
-  return;
- }
- let correct=values.every((v,i)=>Number(v)===i);
- document.getElementById("timeline-result").innerHTML=correct
- ?'<p class="notice">✓ Excellent! Your timeline is correct. You have reconstructed the events.</p>'
- :'<p class="notice">Not quite. Some events are out of order. Revisit your evidence and try again.</p>';
-}
-
-function finalDecision(){
- if(collected.length<current.clues.length||interviewed.length<3){
-  alert("You need to collect all the clues and interview all three suspects before making an accusation!");
-  return;
- }
- currentStage="decision";
- document.getElementById("app").innerHTML=`
- <div class="eyebrow">THE FINAL CONFRONTATION</div>
- <h1>Who is responsible?</h1>
- <p>You've investigated the scene, questioned the suspects and collected the evidence. It's time to make your accusation.</p>
- <div class="scene" style="min-height:300px">
-  <div class="scene-content">
-   <div class="tag">FINAL DECISION</div>
-   <h2>The truth is waiting.</h2>
-   <p>Choose the person you believe is responsible. Think carefully. There is no going back.</p>
-  </div>
- </div>
- <div class="panel section">
-  <h2>Your accusation</h2>
-  ${current.suspects.map((s,i)=>`
-   <div class="clue">
-    <span class="clue-icon">${s.face}</span>
-    <div style="flex:1"><strong>${s.name}</strong><small>${s.role}</small></div>
-    <button class="secondary" onclick="accuse(${i})">ACCUSE</button>
-   </div>`).join("")}
- </div>
- <button class="secondary" onclick="renderEvidence()">← Review evidence</button>
- `;
-}
-
 function accuse(i){
- const correct=i===current.culprit;
- showModal(`
-  <div class="eyebrow">${correct?"CASE SOLVED":"WRONG ACCUSATION"}</div>
-  <div style="font-size:65px;margin:15px 0">${correct?"🏆":"⚖️"}</div>
-  <h2>${correct?"Excellent detective work!":"The mystery remains unsolved."}</h2>
-  <p>${correct?"You identified the person responsible. Your evidence and deductions revealed the truth.":"You accused the wrong person. Review the clues and investigate again."}</p>
-  ${correct?`<div class="panel"><strong>THE REVEAL</strong><p>${current.solution}</p></div>`:""}
-  <div class="modal-actions">
-   ${correct?'<button class="primary" onclick="closeModal();renderHome()">NEXT CASE</button>':'<button class="primary" onclick="closeModal();finalDecision()">TRY AGAIN</button>'}
-  </div>
- `);
+let c=cases[current];
+let result=document.getElementById('result');
+if(i===c.answer){
+result.innerHTML='<div class="dialogue"><h2>🎉 CASE SOLVED!</h2><p>You identified the correct person. Your attention to detail helped uncover the truth!</p><button onclick="show(\'cases\')">CHOOSE ANOTHER CASE</button></div>';
+}else{
+result.innerHTML='<div class="dialogue"><h2>Not quite!</h2><p>The evidence does not support this accusation. Review the clues and try again.</p><button onclick="show(\'evidence\')">REVIEW EVIDENCE</button></div>';
 }
-
-function renderNavigation(){
- // Not used; navigation is included on each screen.
 }
-
-const originalRenderScene=renderScene;
-renderScene=function(){
- originalRenderScene();
- if(current && currentStage==="scene"){
-  const el=document.createElement("div");
-  el.className="section";
-  el.innerHTML=`
-   <div class="panel">
-    <h2>Investigation controls</h2>
-    <p>Explore every object, interview everyone and connect your evidence.</p>
-    <button class="primary" ${collected.length<current.clues.length||interviewed.length<3?"disabled":""} onclick="finalDecision()">MAKE FINAL ACCUSATION →</button>
-   </div>`;
-  document.getElementById("app").appendChild(el);
- }
-};
-
-renderHome();
 </script>
 </body>
 </html>
