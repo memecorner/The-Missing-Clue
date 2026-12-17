@@ -4,104 +4,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Missing Clue | Detective Game</title>
+<title>The Missing Clue | Detective Agency</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #101522;
-    color: #f5f5f5;
+    background: #10141e;
+    color: #edf0f6;
 }
 
 header {
-    text-align: center;
-    padding: 30px 15px;
-    background: #1b2538;
-    border-bottom: 3px solid #d4a44c;
+    background: #191f2d;
+    padding: 22px 7%;
+    border-bottom: 1px solid #343c4d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-header h1 {
-    color: #e5b85c;
+.logo {
+    color: #e7b85c;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.status {
+    color: #75d6a0;
+    font-size: 13px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 30px;
     margin-bottom: 8px;
 }
 
-.container {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 20px;
+.welcome p, .muted {
+    color: #aab2c2;
+    line-height: 1.6;
+}
+
+.case-banner {
+    background: linear-gradient(120deg, #29364b, #192333);
+    border: 1px solid #46536a;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.tag {
+    color: #e7b85c;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.case-banner h2 {
+    margin: 12px 0;
+    font-size: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
 }
 
 .panel {
-    background: #1b2538;
-    padding: 22px;
+    background: #1a2231;
+    border: 1px solid #343e51;
     border-radius: 12px;
+    padding: 22px;
     margin-bottom: 20px;
-    border: 1px solid #344057;
 }
 
-h2 {
-    color: #e5b85c;
+h2, h3 {
+    margin-top: 0;
 }
 
-.clues {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
+h2 { font-size: 20px; }
+
+h3 { font-size: 16px; }
+
+.clue {
+    background: #273348;
+    border: 1px solid #3d4a60;
+    padding: 15px;
+    border-radius: 9px;
+    margin: 12px 0;
+}
+
+.clue p, .suspect p {
+    color: #b5becc;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 button {
-    background: #d4a44c;
-    color: #101522;
-    border: none;
-    padding: 12px 18px;
+    border: 0;
     border-radius: 7px;
+    padding: 11px 16px;
+    background: #d9ad58;
+    color: #171b24;
     font-weight: bold;
     cursor: pointer;
-    margin: 5px;
 }
 
-button:hover {
-    background: #f0c66f;
-}
+button:hover { background: #f1ca7c; }
 
 button:disabled {
-    background: #596174;
+    background: #536176;
     color: white;
-    cursor: not-allowed;
+    cursor: default;
 }
 
-.clue-card {
-    background: #27344b;
-    padding: 15px;
-    border-radius: 8px;
-    text-align: center;
+.progress {
+    background: #344054;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: #d9ad58;
+    transition: width .3s;
 }
 
 .suspect {
-    background: #27344b;
-    padding: 15px;
-    border-radius: 8px;
-    margin: 10px 0;
+    padding: 14px;
+    border: 1px solid #3b465b;
+    border-radius: 9px;
+    margin: 12px 0;
+    background: #242e40;
 }
 
-input[type="radio"] {
-    margin-right: 10px;
+.suspect label {
+    cursor: pointer;
+    font-weight: bold;
 }
+
+input { accent-color: #d9ad58; }
 
 #result {
     display: none;
     text-align: center;
+    border: 1px solid #d9ad58;
+}
+
+#result h2 { color: #e7b85c; }
+
+#evidence {
+    padding-left: 20px;
+    line-height: 1.8;
+    color: #d4dbe6;
 }
 
 footer {
     text-align: center;
-    padding: 20px;
-    color: #aab3c3;
+    padding: 25px;
+    color: #8993a5;
+    border-top: 1px solid #343c4d;
+}
+
+@media(max-width:700px) {
+    .grid { grid-template-columns: 1fr; }
+    header { padding: 18px; }
+    .welcome h1 { font-size: 24px; }
 }
 </style>
 </head>
@@ -109,119 +192,137 @@ footer {
 <body>
 
 <header>
-    <h1>🕵️ THE MISSING CLUE</h1>
-    <p>Every mystery has an answer. Find the truth!</p>
+    <div class="logo">🕵️ THE MISSING CLUE</div>
+    <div class="status">● DETECTIVE SYSTEM ONLINE</div>
 </header>
 
-<div class="container">
+<main>
 
-    <section class="panel">
-        <h2>📁 Case No. 001: The Missing Diamond</h2>
-        <p>
-            A valuable diamond has mysteriously disappeared
-            from the city museum. Three people were present
-            that evening.
-        </p>
-        <p><b>Your Mission:</b> Investigate the evidence,
-        collect clues and identify the thief.</p>
-    </section>
+<section class="welcome">
+    <h1>Welcome, Detective!</h1>
+    <p>Your mission is to investigate cases, discover hidden evidence,
+    and uncover the truth. Every clue matters.</p>
+</section>
 
-    <section class="panel">
-        <h2>🔍 Investigate the Scene</h2>
-        <p>Click each clue to investigate it.</p>
+<section class="case-banner">
+    <span class="tag">ACTIVE INVESTIGATION · CASE #001</span>
+    <h2>💎 The Missing Diamond</h2>
+    <p>A priceless diamond has disappeared from the city museum.
+    Three people were present that evening. One of them is responsible.</p>
+    <p><b>Mission:</b> Find the clues and identify the culprit.</p>
+</section>
 
-        <div class="clues">
-            <div class="clue-card">
-                <h3>👣 Footprints</h3>
-                <p>Strange footprints near the display case.</p>
-                <button onclick="findClue(0)">Investigate</button>
-            </div>
+<div class="grid">
 
-            <div class="clue-card">
-                <h3>📹 Security Camera</h3>
-                <p>Something unusual in the camera records.</p>
-                <button onclick="findClue(1)">Investigate</button>
-            </div>
+<section class="panel">
+    <h2>🔍 Crime Scene Investigation</h2>
+    <p class="muted">Examine each piece of evidence carefully.</p>
 
-            <div class="clue-card">
-                <h3>🔑 Spare Key</h3>
-                <p>A spare key was found near the guard room.</p>
-                <button onclick="findClue(2)">Investigate</button>
-            </div>
-        </div>
-    </section>
+    <div class="clue">
+        <h3>👣 Footprints</h3>
+        <p>Footprints were discovered near the empty display case.</p>
+        <button id="btn0" onclick="investigate(0)">Examine Clue</button>
+    </div>
 
-    <section class="panel">
-        <h2>📋 Collected Evidence</h2>
-        <p id="count">Clues collected: 0/3</p>
-        <ul id="evidence">
-            <li>No evidence collected yet.</li>
-        </ul>
-    </section>
+    <div class="clue">
+        <h3>📹 Security Footage</h3>
+        <p>The security camera recorded an unusual interruption.</p>
+        <button id="btn1" onclick="investigate(1)">Examine Clue</button>
+    </div>
 
-    <section class="panel">
-        <h2>🕵️ Identify the Culprit</h2>
-        <p>Who do you think stole the diamond?</p>
+    <div class="clue">
+        <h3>🔑 Spare Key</h3>
+        <p>A spare key was discovered near the security office.</p>
+        <button id="btn2" onclick="investigate(2)">Examine Clue</button>
+    </div>
+</section>
 
-        <div class="suspect">
-            <label>
-                <input type="radio" name="suspect" value="Ava">
-                <b>Ava – Museum Curator</b>
-                <p>Had access to the diamond exhibition.</p>
-            </label>
-        </div>
+<section class="panel">
+    <h2>📓 Detective's Notebook</h2>
+    <p class="muted">Your collected evidence appears here.</p>
 
-        <div class="suspect">
-            <label>
-                <input type="radio" name="suspect" value="Ben">
-                <b>Ben – Security Guard</b>
-                <p>Was responsible for museum security.</p>
-            </label>
-        </div>
+    <h3>Investigation Progress</h3>
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+    <p id="progressText">0 of 3 clues discovered</p>
 
-        <div class="suspect">
-            <label>
-                <input type="radio" name="suspect" value="Clara">
-                <b>Clara – Art Restorer</b>
-                <p>Was working near the exhibition hall.</p>
-            </label>
-        </div>
+    <h3>Collected Evidence</h3>
+    <ul id="evidence">
+        <li>No clues collected yet.</li>
+    </ul>
 
-        <button onclick="accuse()">Submit Your Accusation</button>
-    </section>
-
-    <section class="panel" id="result">
-        <h2 id="resultTitle"></h2>
-        <p id="resultText"></p>
-        <button onclick="location.reload()">Play Again</button>
-    </section>
+    <p class="muted" id="notebookMessage">
+        Investigate the crime scene to build your case.
+    </p>
+</section>
 
 </div>
 
+<section class="panel">
+    <h2>🧑‍🤝‍🧑 Suspect Investigation</h2>
+    <p class="muted">Study the suspects before making your accusation.</p>
+
+    <div class="grid">
+        <div class="suspect">
+            <h3>👩 Ava – Museum Curator</h3>
+            <p>Had access to the diamond exhibition.
+            Claims she was checking museum records.</p>
+            <label><input type="radio" name="suspect" value="Ava">
+            Select Ava</label>
+        </div>
+
+        <div class="suspect">
+            <h3>👨 Ben – Security Guard</h3>
+            <p>Responsible for museum security.
+            Had access to the security office and spare keys.</p>
+            <label><input type="radio" name="suspect" value="Ben">
+            Select Ben</label>
+        </div>
+
+        <div class="suspect">
+            <h3>👩 Clara – Art Restorer</h3>
+            <p>Was working near the exhibition hall.
+            Claims she left before the incident.</p>
+            <label><input type="radio" name="suspect" value="Clara">
+            Select Clara</label>
+        </div>
+    </div>
+
+    <button onclick="solveCase()">🔎 Submit Final Accusation</button>
+    <p class="muted">You must collect all three clues before making an accusation.</p>
+</section>
+
+<section class="panel" id="result">
+    <h2 id="resultTitle"></h2>
+    <p id="resultMessage"></p>
+    <h3 id="score"></h3>
+    <button onclick="restartGame()">↻ Play Again</button>
+</section>
+
+</main>
+
 <footer>
-    The Missing Clue | Detective Mystery Game
+    THE MISSING CLUE · Every mystery has an answer.
 </footer>
 
 <script>
 const clues = [
-    "The footprints match the boots worn by the security guard.",
-    "The camera recording shows the security system was disabled using the guard room controls.",
-    "The spare key has Ben's fingerprints on it."
+    "The footprints match the boots worn by Ben, the security guard.",
+    "Security footage shows the system was disabled using the guard room controls.",
+    "Ben's fingerprints were found on the spare key."
 ];
 
-let collected = [];
+let discovered = [];
 
-function findClue(index) {
-    if (collected.includes(index)) return;
+function investigate(index) {
+    if (discovered.includes(index)) return;
 
-    collected.push(index);
-
-    document.getElementById("count").textContent =
-        "Clues collected: " + collected.length + "/3";
+    discovered.push(index);
 
     const evidence = document.getElementById("evidence");
 
-    if (collected.length === 1) {
+    if (discovered.length === 1) {
         evidence.innerHTML = "";
     }
 
@@ -229,44 +330,66 @@ function findClue(index) {
     item.textContent = clues[index];
     evidence.appendChild(item);
 
-    event.target.disabled = true;
-    event.target.textContent = "Collected ✓";
+    document.getElementById("btn" + index).disabled = true;
+    document.getElementById("btn" + index).textContent = "Collected ✓";
+
+    const progress = discovered.length / 3 * 100;
+
+    document.getElementById("progressBar").style.width =
+        progress + "%";
+
+    document.getElementById("progressText").textContent =
+        discovered.length + " of 3 clues discovered";
+
+    document.getElementById("notebookMessage").textContent =
+        discovered.length === 3
+        ? "All evidence collected! You can now solve the case."
+        : "Keep investigating. More evidence is waiting.";
 }
 
-function accuse() {
+function solveCase() {
     const selected = document.querySelector(
         'input[name="suspect"]:checked'
     );
 
     if (!selected) {
-        alert("Please select a suspect first!");
+        alert("Please select a suspect!");
         return;
     }
 
-    if (collected.length < 3) {
-        alert("Investigate all three clues before making your accusation!");
+    if (discovered.length !== 3) {
+        alert("Collect all three clues before solving the case!");
         return;
     }
 
     const result = document.getElementById("result");
-
     result.style.display = "block";
 
     if (selected.value === "Ben") {
         document.getElementById("resultTitle").textContent =
-            "🎉 Case Solved!";
+            "🎉 CASE SOLVED!";
 
-        document.getElementById("resultText").textContent =
-            "Excellent detective work! Ben, the security guard, stole the diamond. The footprints, camera records and spare key all revealed the truth.";
+        document.getElementById("resultMessage").textContent =
+            "Excellent detective work! Ben was the thief. The footprints, security footage and fingerprints revealed the truth. The missing diamond has been recovered!";
+
+        document.getElementById("score").textContent =
+            "🏆 Detective Score: 100 / 100";
     } else {
         document.getElementById("resultTitle").textContent =
-            "❌ Wrong Suspect!";
+            "❌ CASE NOT SOLVED";
 
-        document.getElementById("resultText").textContent =
-            "That is not the culprit. The evidence points towards Ben, the security guard. Review the clues and try again!";
+        document.getElementById("resultMessage").textContent =
+            "You identified the wrong suspect. Review the evidence carefully. The clues point towards Ben, the security guard.";
+
+        document.getElementById("score").textContent =
+            "Detective Score: 0 / 100";
     }
 
     result.scrollIntoView({ behavior: "smooth" });
+}
+
+function restartGame() {
+    location.reload();
 }
 </script>
 
