@@ -4,394 +4,419 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Missing Clue | Detective Agency</title>
-
+<title>The Missing Clue | Detective Game</title>
 <style>
-* { box-sizing: border-box; }
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #10141e;
-    color: #edf0f6;
+:root {
+  --bg:#111311;
+  --panel:#1b1e1a;
+  --gold:#c5a46d;
+  --text:#e8e2d5;
+  --muted:#a6a397;
+  --border:#393a32;
 }
-
-header {
-    background: #191f2d;
-    padding: 22px 7%;
-    border-bottom: 1px solid #343c4d;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'DM Sans',sans-serif;
 }
-
-.logo {
-    color: #e7b85c;
-    font-size: 23px;
-    font-weight: bold;
+button{font:inherit;cursor:pointer}
+header{
+  height:65px;padding:0 6%;display:flex;align-items:center;
+  justify-content:space-between;background:#151713;
+  border-bottom:1px solid var(--border);
 }
-
-.status {
-    color: #75d6a0;
-    font-size: 13px;
+.logo{font-family:'Cormorant Garamond',serif;font-size:25px;
+  color:var(--gold);letter-spacing:2px}
+.status{font-size:11px;color:#92ad8a;letter-spacing:1px}
+main{max-width:1120px;margin:auto;padding:35px 22px 65px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+h1{font-size:52px;font-weight:600;margin:0 0 10px}
+h2{font-size:34px;margin:0 0 12px}
+h3{font-size:23px;margin:0 0 10px}
+p{color:var(--muted);line-height:1.75}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:12px}
+.gold{color:var(--gold)}
+.btn{
+  background:var(--gold);color:#171713;border:1px solid var(--gold);
+  padding:13px 23px;font-weight:700;letter-spacing:.5px;
+  transition:.2s;
 }
-
-main {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0 20px;
+.btn:hover{background:#e0c28b;transform:translateY(-2px)}
+.btn.secondary{background:transparent;color:var(--gold)}
+.btn.secondary:hover{background:#28271f}
+.hidden{display:none!important}
+.hero{
+  min-height:570px;display:flex;align-items:center;
+  background:linear-gradient(90deg,#111311 5%,rgba(17,19,17,.92) 40%,rgba(17,19,17,.15)),
+  url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600') center/cover;
+  padding:65px 7%;border-bottom:1px solid var(--border);
 }
-
-.welcome {
-    margin-bottom: 25px;
+.hero-content{max-width:570px}
+.hero p{max-width:460px;margin-bottom:30px}
+.hero h1{font-size:76px;line-height:.95}
+.rule{height:1px;background:var(--border);margin:25px 0}
+.case-strip{display:flex;gap:35px;flex-wrap:wrap;margin-top:30px}
+.case-strip span{font-size:12px;color:var(--muted)}
+.case-strip strong{display:block;color:var(--text);margin-top:5px}
+.section-head{display:flex;justify-content:space-between;
+  align-items:center;gap:15px;margin-bottom:22px}
+.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:22px}
+.panel{background:var(--panel);border:1px solid var(--border);padding:24px}
+.scene{
+  min-height:310px;position:relative;display:flex;align-items:end;
+  background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 80%),
+  url('https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=1200') center/cover;
+  padding:25px;margin-bottom:20px;
 }
-
-.welcome h1 {
-    font-size: 30px;
-    margin-bottom: 8px;
+.scene-label{font-size:11px;letter-spacing:2px;color:#e0c28b}
+.clues{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.clue{
+  background:#242720;border:1px solid var(--border);padding:17px;
+  transition:.2s;
 }
-
-.welcome p, .muted {
-    color: #aab2c2;
-    line-height: 1.6;
+.clue:hover{border-color:var(--gold);transform:translateY(-3px)}
+.clue-icon{font-size:27px;margin-bottom:12px}
+.clue p{font-size:13px}
+.clue button{font-size:12px;padding:9px 12px}
+.notebook{min-height:250px}
+.progress{height:5px;background:#34362e;margin:12px 0 20px}
+.progress div{height:100%;background:var(--gold);width:0%;transition:.4s}
+.evidence-item{border-bottom:1px solid var(--border);padding:12px 0;
+  font-size:13px;color:var(--text)}
+.suspects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.suspect{background:var(--panel);border:1px solid var(--border);
+  transition:.25s;cursor:pointer}
+.suspect:hover{border-color:var(--gold);transform:translateY(-4px)}
+.suspect img{width:100%;height:245px;object-fit:cover;
+  filter:saturate(.65)}
+.suspect-info{padding:17px}
+.suspect-info p{font-size:13px}
+.tag{font-size:10px;color:var(--gold);letter-spacing:1px}
+.dialogue{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;z-index:5;
 }
-
-.case-banner {
-    background: linear-gradient(120deg, #29364b, #192333);
-    border: 1px solid #46536a;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 22px;
-}
-
-.tag {
-    color: #e7b85c;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.case-banner h2 {
-    margin: 12px 0;
-    font-size: 25px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.panel {
-    background: #1a2231;
-    border: 1px solid #343e51;
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 20px;
-}
-
-h2, h3 {
-    margin-top: 0;
-}
-
-h2 { font-size: 20px; }
-
-h3 { font-size: 16px; }
-
-.clue {
-    background: #273348;
-    border: 1px solid #3d4a60;
-    padding: 15px;
-    border-radius: 9px;
-    margin: 12px 0;
-}
-
-.clue p, .suspect p {
-    color: #b5becc;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-button {
-    border: 0;
-    border-radius: 7px;
-    padding: 11px 16px;
-    background: #d9ad58;
-    color: #171b24;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover { background: #f1ca7c; }
-
-button:disabled {
-    background: #536176;
-    color: white;
-    cursor: default;
-}
-
-.progress {
-    background: #344054;
-    height: 9px;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 12px 0;
-}
-
-#progressBar {
-    width: 0%;
-    height: 100%;
-    background: #d9ad58;
-    transition: width .3s;
-}
-
-.suspect {
-    padding: 14px;
-    border: 1px solid #3b465b;
-    border-radius: 9px;
-    margin: 12px 0;
-    background: #242e40;
-}
-
-.suspect label {
-    cursor: pointer;
-    font-weight: bold;
-}
-
-input { accent-color: #d9ad58; }
-
-#result {
-    display: none;
-    text-align: center;
-    border: 1px solid #d9ad58;
-}
-
-#result h2 { color: #e7b85c; }
-
-#evidence {
-    padding-left: 20px;
-    line-height: 1.8;
-    color: #d4dbe6;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #8993a5;
-    border-top: 1px solid #343c4d;
-}
-
-@media(max-width:700px) {
-    .grid { grid-template-columns: 1fr; }
-    header { padding: 18px; }
-    .welcome h1 { font-size: 24px; }
+.dialogue-box{background:#1b1e1a;border:1px solid var(--gold);
+  width:100%;max-width:600px;padding:30px;max-height:90vh;overflow:auto}
+.dialogue-box img{width:110px;height:130px;object-fit:cover;float:left;
+  margin:0 20px 15px 0}
+.choice{display:block;width:100%;text-align:left;padding:14px;
+  margin:9px 0;background:#272a23;border:1px solid var(--border);
+  color:var(--text)}
+.choice:hover{border-color:var(--gold)}
+.result{text-align:center;padding:55px 20px}
+footer{text-align:center;border-top:1px solid var(--border);
+  padding:25px;color:#777;font-size:12px}
+@media(max-width:700px){
+  .hero h1{font-size:55px}
+  .layout{grid-template-columns:1fr}
+  .clues{grid-template-columns:1fr}
+  .suspects{grid-template-columns:1fr}
+  .suspect img{height:300px}
+  header{padding:0 18px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-    <div class="logo">🕵️ THE MISSING CLUE</div>
-    <div class="status">● DETECTIVE SYSTEM ONLINE</div>
+  <div class="logo">THE MISSING CLUE</div>
+  <div class="status">● INVESTIGATION SYSTEM ONLINE</div>
 </header>
 
-<main>
-
-<section class="welcome">
-    <h1>Welcome, Detective!</h1>
-    <p>Your mission is to investigate cases, discover hidden evidence,
-    and uncover the truth. Every clue matters.</p>
-</section>
-
-<section class="case-banner">
-    <span class="tag">ACTIVE INVESTIGATION · CASE #001</span>
-    <h2>💎 The Missing Diamond</h2>
+<section id="home" class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">A detective mystery experience</div>
+    <h1>Every detail<br>hides a <span class="gold">secret.</span></h1>
     <p>A priceless diamond has disappeared from the city museum.
-    Three people were present that evening. One of them is responsible.</p>
-    <p><b>Mission:</b> Find the clues and identify the culprit.</p>
+    Three people were present. One of them is hiding the truth.
+    Can you uncover what really happened?</p>
+    <button class="btn" onclick="startGame()">BEGIN INVESTIGATION →</button>
+    <div class="case-strip">
+      <span>CASE FILE<strong>#001 — THE DIAMOND</strong></span>
+      <span>LOCATION<strong>CITY MUSEUM</strong></span>
+      <span>DIFFICULTY<strong>BEGINNER</strong></span>
+    </div>
+  </div>
 </section>
 
-<div class="grid">
-
-<section class="panel">
-    <h2>🔍 Crime Scene Investigation</h2>
-    <p class="muted">Examine each piece of evidence carefully.</p>
-
-    <div class="clue">
-        <h3>👣 Footprints</h3>
-        <p>Footprints were discovered near the empty display case.</p>
-        <button id="btn0" onclick="investigate(0)">Examine Clue</button>
+<main id="game" class="hidden">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Case file #001</div>
+      <h2>The Missing Diamond</h2>
     </div>
+    <div class="tag">OPEN CASE</div>
+  </div>
 
-    <div class="clue">
-        <h3>📹 Security Footage</h3>
-        <p>The security camera recorded an unusual interruption.</p>
-        <button id="btn1" onclick="investigate(1)">Examine Clue</button>
-    </div>
+  <div class="panel" style="margin-bottom:22px">
+    <div class="eyebrow">Incident report</div>
+    <p style="color:var(--text)">A priceless diamond vanished from its display case
+    during the museum's evening exhibition. The alarm was briefly interrupted.
+    Three employees had access to the building.</p>
+    <p><strong class="gold">Your objective:</strong> Examine all evidence,
+    question the suspects and identify the person responsible.</p>
+  </div>
 
-    <div class="clue">
-        <h3>🔑 Spare Key</h3>
-        <p>A spare key was discovered near the security office.</p>
-        <button id="btn2" onclick="investigate(2)">Examine Clue</button>
-    </div>
-</section>
-
-<section class="panel">
-    <h2>📓 Detective's Notebook</h2>
-    <p class="muted">Your collected evidence appears here.</p>
-
-    <h3>Investigation Progress</h3>
-    <div class="progress">
-        <div id="progressBar"></div>
-    </div>
-    <p id="progressText">0 of 3 clues discovered</p>
-
-    <h3>Collected Evidence</h3>
-    <ul id="evidence">
-        <li>No clues collected yet.</li>
-    </ul>
-
-    <p class="muted" id="notebookMessage">
-        Investigate the crime scene to build your case.
-    </p>
-</section>
-
-</div>
-
-<section class="panel">
-    <h2>🧑‍🤝‍🧑 Suspect Investigation</h2>
-    <p class="muted">Study the suspects before making your accusation.</p>
-
-    <div class="grid">
-        <div class="suspect">
-            <h3>👩 Ava – Museum Curator</h3>
-            <p>Had access to the diamond exhibition.
-            Claims she was checking museum records.</p>
-            <label><input type="radio" name="suspect" value="Ava">
-            Select Ava</label>
+  <div class="layout">
+    <section>
+      <div class="scene">
+        <div>
+          <div class="scene-label">LOCATION 01 / MAIN EXHIBITION HALL</div>
+          <h3>The Crime Scene</h3>
         </div>
-
-        <div class="suspect">
-            <h3>👨 Ben – Security Guard</h3>
-            <p>Responsible for museum security.
-            Had access to the security office and spare keys.</p>
-            <label><input type="radio" name="suspect" value="Ben">
-            Select Ben</label>
+      </div>
+      <div class="section-head">
+        <h3>Evidence discovered</h3>
+        <span class="tag" id="clueCount">0 / 3 COLLECTED</span>
+      </div>
+      <div class="clues">
+        <div class="clue">
+          <div class="clue-icon">👣</div>
+          <h3>Footprints</h3>
+          <p>Muddy footprints were found near the empty display case.</p>
+          <button class="btn" onclick="examine(0)">Examine</button>
         </div>
-
-        <div class="suspect">
-            <h3>👩 Clara – Art Restorer</h3>
-            <p>Was working near the exhibition hall.
-            Claims she left before the incident.</p>
-            <label><input type="radio" name="suspect" value="Clara">
-            Select Clara</label>
+        <div class="clue">
+          <div class="clue-icon">📹</div>
+          <h3>Security Footage</h3>
+          <p>The security camera recorded an unusual interruption.</p>
+          <button class="btn" onclick="examine(1)">Examine</button>
         </div>
+        <div class="clue">
+          <div class="clue-icon">🔑</div>
+          <h3>Spare Key</h3>
+          <p>A spare key was discovered near the security office.</p>
+          <button class="btn" onclick="examine(2)">Examine</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel notebook">
+      <div class="eyebrow">Detective's notebook</div>
+      <h3>Collected Evidence</h3>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p id="progressText">0 of 3 clues discovered</p>
+      <div id="evidenceList">
+        <p>No evidence collected yet.</p>
+      </div>
+      <div class="rule"></div>
+      <p style="font-size:12px">Every clue brings you closer to the truth.</p>
+    </aside>
+  </div>
+
+  <div class="rule"></div>
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">People of interest</div>
+      <h2>Meet the Suspects</h2>
+      <p>Study their profiles and question each person.</p>
+    </div>
+  </div>
+
+  <div class="suspects">
+    <div class="suspect" onclick="interrogate(0)">
+      <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600" alt="Ava">
+      <div class="suspect-info">
+        <div class="tag">SUSPECT 01</div>
+        <h3>Ava</h3>
+        <p>Museum Curator</p>
+        <p>Had access to the diamond exhibition. Claims she was checking museum records.</p>
+        <span class="gold">VIEW PROFILE →</span>
+      </div>
     </div>
 
-    <button onclick="solveCase()">🔎 Submit Final Accusation</button>
-    <p class="muted">You must collect all three clues before making an accusation.</p>
-</section>
+    <div class="suspect" onclick="interrogate(1)">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600" alt="Ben">
+      <div class="suspect-info">
+        <div class="tag">SUSPECT 02</div>
+        <h3>Ben</h3>
+        <p>Security Guard</p>
+        <p>Responsible for museum security. Had access to the security office and spare keys.</p>
+        <span class="gold">VIEW PROFILE →</span>
+      </div>
+    </div>
 
-<section class="panel" id="result">
-    <h2 id="resultTitle"></h2>
-    <p id="resultMessage"></p>
-    <h3 id="score"></h3>
-    <button onclick="restartGame()">↻ Play Again</button>
-</section>
+    <div class="suspect" onclick="interrogate(2)">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600" alt="Clara">
+      <div class="suspect-info">
+        <div class="tag">SUSPECT 03</div>
+        <h3>Clara</h3>
+        <p>Art Restorer</p>
+        <p>Was working near the exhibition hall. Claims she left before the incident.</p>
+        <span class="gold">VIEW PROFILE →</span>
+      </div>
+    </div>
+  </div>
 
+  <div class="rule"></div>
+  <section class="panel">
+    <div class="eyebrow">Final stage</div>
+    <h2>Make Your Accusation</h2>
+    <p>Review your evidence carefully. Who do you believe stole the diamond?</p>
+    <div id="accusations">
+      <button class="choice" onclick="accuse(0)">Ava — Museum Curator</button>
+      <button class="choice" onclick="accuse(1)">Ben — Security Guard</button>
+      <button class="choice" onclick="accuse(2)">Clara — Art Restorer</button>
+    </div>
+    <p id="accuseMessage">Collect all three clues before submitting your accusation.</p>
+  </section>
 </main>
 
-<footer>
-    THE MISSING CLUE · Every mystery has an answer.
-</footer>
+<div id="modal" class="dialogue hidden">
+  <div class="dialogue-box" id="modalContent"></div>
+</div>
+
+<footer>THE MISSING CLUE · Every mystery has an answer.</footer>
 
 <script>
 const clues = [
-    "The footprints match the boots worn by Ben, the security guard.",
-    "Security footage shows the system was disabled using the guard room controls.",
-    "Ben's fingerprints were found on the spare key."
+  {
+    name:"Footprints",
+    detail:"The muddy footprints lead from the display case towards the security office. The shoe pattern matches the boots worn by the museum security staff."
+  },
+  {
+    name:"Security Footage",
+    detail:"The footage shows that the camera was manually switched off using the security room controls. This was not an automatic system failure."
+  },
+  {
+    name:"Spare Key",
+    detail:"The spare key to the diamond display case was found near the security office. Only authorised security staff could access it."
+  }
 ];
 
-let discovered = [];
+const suspects = [
+  {
+    name:"Ava",
+    role:"Museum Curator",
+    image:"https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600",
+    dialogue:"I was reviewing museum records that evening. I had access to the exhibition, but I never touched the diamond. You should check the security footage."
+  },
+  {
+    name:"Ben",
+    role:"Security Guard",
+    image:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600",
+    dialogue:"I was responsible for monitoring the cameras. The interruption was unexpected. I don't know how the spare key ended up near my office."
+  },
+  {
+    name:"Clara",
+    role:"Art Restorer",
+    image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600",
+    dialogue:"I was working on a painting in the restoration room. I left before the incident. I rarely visit the security office."
+  }
+];
 
-function investigate(index) {
-    if (discovered.includes(index)) return;
+let collected = [];
+let questioned = [];
 
-    discovered.push(index);
-
-    const evidence = document.getElementById("evidence");
-
-    if (discovered.length === 1) {
-        evidence.innerHTML = "";
-    }
-
-    const item = document.createElement("li");
-    item.textContent = clues[index];
-    evidence.appendChild(item);
-
-    document.getElementById("btn" + index).disabled = true;
-    document.getElementById("btn" + index).textContent = "Collected ✓";
-
-    const progress = discovered.length / 3 * 100;
-
-    document.getElementById("progressBar").style.width =
-        progress + "%";
-
-    document.getElementById("progressText").textContent =
-        discovered.length + " of 3 clues discovered";
-
-    document.getElementById("notebookMessage").textContent =
-        discovered.length === 3
-        ? "All evidence collected! You can now solve the case."
-        : "Keep investigating. More evidence is waiting.";
+function startGame(){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  window.scrollTo(0,0);
 }
 
-function solveCase() {
-    const selected = document.querySelector(
-        'input[name="suspect"]:checked'
-    );
-
-    if (!selected) {
-        alert("Please select a suspect!");
-        return;
-    }
-
-    if (discovered.length !== 3) {
-        alert("Collect all three clues before solving the case!");
-        return;
-    }
-
-    const result = document.getElementById("result");
-    result.style.display = "block";
-
-    if (selected.value === "Ben") {
-        document.getElementById("resultTitle").textContent =
-            "🎉 CASE SOLVED!";
-
-        document.getElementById("resultMessage").textContent =
-            "Excellent detective work! Ben was the thief. The footprints, security footage and fingerprints revealed the truth. The missing diamond has been recovered!";
-
-        document.getElementById("score").textContent =
-            "🏆 Detective Score: 100 / 100";
-    } else {
-        document.getElementById("resultTitle").textContent =
-            "❌ CASE NOT SOLVED";
-
-        document.getElementById("resultMessage").textContent =
-            "You identified the wrong suspect. Review the evidence carefully. The clues point towards Ben, the security guard.";
-
-        document.getElementById("score").textContent =
-            "Detective Score: 0 / 100";
-    }
-
-    result.scrollIntoView({ behavior: "smooth" });
+function showModal(content){
+  document.getElementById("modalContent").innerHTML=content;
+  document.getElementById("modal").classList.remove("hidden");
+}
+function closeModal(){
+  document.getElementById("modal").classList.add("hidden");
 }
 
-function restartGame() {
-    location.reload();
+function examine(index){
+  if(collected.includes(index)){
+    showModal(`<div class="eyebrow">Already examined</div>
+    <h2>${clues[index].name}</h2><p>${clues[index].detail}</p>
+    <button class="btn" onclick="closeModal()">Close</button>`);
+    return;
+  }
+  showModal(`
+    <div class="eyebrow">Evidence examination</div>
+    <h2>${clues[index].name}</h2>
+    <p>${clues[index].detail}</p>
+    <p class="gold">New evidence added to your notebook.</p>
+    <button class="btn" onclick="collect(${index})">ADD TO NOTEBOOK</button>
+  `);
+}
+
+function collect(index){
+  if(!collected.includes(index))collected.push(index);
+  document.getElementById("clueCount").textContent=collected.length+" / 3 COLLECTED";
+  document.getElementById("progressBar").style.width=(collected.length/3*100)+"%";
+  document.getElementById("progressText").textContent=collected.length+" of 3 clues discovered";
+  document.getElementById("evidenceList").innerHTML=collected.map(i=>
+    `<div class="evidence-item">✓ ${clues[i].name}</div>`).join("");
+  closeModal();
+}
+
+function interrogate(index){
+  const s=suspects[index];
+  questioned.push(index);
+  showModal(`
+    <div class="eyebrow">Suspect interview / ${s.role}</div>
+    <img src="${s.image}" alt="${s.name}">
+    <h2>${s.name}</h2>
+    <p>${s.dialogue}</p>
+    <div style="clear:both"></div>
+    <div class="rule"></div>
+    <p>What would you like to do?</p>
+    <button class="choice" onclick="ask(${index},0)">Ask about the diamond</button>
+    <button class="choice" onclick="ask(${index},1)">Ask about the security office</button>
+    <button class="choice" onclick="closeModal()">End interview</button>
+  `);
+}
+
+function ask(index,type){
+  const responses=[
+    [
+      "I was nowhere near the display case when it disappeared. I was checking the museum records.",
+      "I don't have access to the security controls. Ben handles the cameras and keys."
+    ],
+    [
+      "I was on duty, but I didn't steal anything. The footage interruption was just a technical problem.",
+      "The spare key belongs in the security office. I don't know why it was found outside."
+    ],
+    [
+      "I was restoring an old painting. I didn't even know the diamond had disappeared until later.",
+      "I don't have permission to enter the security office. You should speak to Ben."
+    ]
+  ];
+  const s=suspects[index];
+  showModal(`
+    <div class="eyebrow">Interview / ${s.name}</div>
+    <h2>${type===0?"About the diamond":"About the security office"}</h2>
+    <p>"${responses[index][type]}"</p>
+    <button class="btn" onclick="interrogate(${index})">BACK TO INTERVIEW</button>
+    <button class="btn secondary" onclick="closeModal()">Close</button>
+  `);
+}
+
+function accuse(index){
+  if(collected.length<3){
+    document.getElementById("accuseMessage").textContent=
+      "You need to examine all three clues before making your accusation.";
+    return;
+  }
+  if(index===1){
+    document.getElementById("game").innerHTML=`
+      <div class="result">
+        <div class="eyebrow">Case closed</div>
+        <h1>You solved <span class="gold">the mystery.</span></h1>
+        <h2>Ben was responsible.</h2>
+        <p>The footprints led to the security office. The camera was manually disabled,
+        and the spare key connected the theft to the security staff.</p>
+        <p class="gold">Excellent detective work!</p>
+        <button class="btn" onclick="location.reload()">PLAY AGAIN</button>
+      </div>`;
+  }else{
+    document.getElementById("accuseMessage").textContent=
+      "That accusation doesn't match all the evidence. Review the clues and try again.";
+  }
 }
 </script>
-
 </body>
 </html>
